@@ -2,7 +2,11 @@
 
 The model's highest-scoring 10% subscribed at **41.3%**, compared with **11.7%** across held-out bank customers.
 
-[Download the original Power BI project](bank-outreach-power-bi.zip). Extract the archive and open **BankOutreach.pbip** in Power BI Desktop. The archive includes the report and its semantic model.
+[Download the published Power BI report and semantic model](bank-outreach-power-bi.zip)
+
+![Browser preview of the Power BI work sample showing 41.3% versus 11.7% subscription rates](report-preview.jpg)
+
+Extract the archive and open **BankOutreach.pbip** in Power BI Desktop.
 
 The Python model used public bank marketing data. It excluded completed call duration when ranking prospects. The Power BI report uses the case-study aggregates to compare the ranking results and explore pilot economics.
 
