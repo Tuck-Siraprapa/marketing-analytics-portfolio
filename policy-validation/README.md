@@ -4,6 +4,8 @@
 
 **Recommendation — keep a person responsible for every reply.** A coverage check withheld all 17 unsupported drafts on this test set. It also withheld three valid drafts. Only six fictional policy clauses were tested, and the model that chose the clause also checked its own choice.
 
+[Read the one-page model card (PDF)](model-card.pdf) for the evaluation design, error breakdown and release criteria.
+
 ## What changed
 
 A customer asks about a refund deadline and whether the service fee is refundable. A clause that answers only the first part can still mislead the customer. The check asks whether the proposed clause covers the full request. It may keep a draft or refer the question to staff. It cannot replace a clause or turn a referral into a draft.
