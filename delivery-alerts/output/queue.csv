@@ -1,0 +1,6 @@
+rank,order_id,promised_date,hours_past_handoff,action
+1,D104,2026-12-13,3.0,Confirm pickup now
+2,D207,2026-12-14,39.0,Confirm pickup now
+3,D315,2026-12-14,10.0,Confirm pickup now
+4,D411,2026-12-16,48.0,Verify pickup history
+5,D512,2026-12-17,25.0,Verify pickup history
