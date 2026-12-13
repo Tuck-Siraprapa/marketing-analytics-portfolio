@@ -2,9 +2,9 @@
 
 **Check D104 first.** Its carrier pickup is only three hours overdue, but delivery is due today. A blanket 24-hour wait would hide it from the morning queue.
 
-This Python demo turns a daily order export into a ranked [review queue](output/queue.csv), a [short alert](output/alert.txt) and a [reconciliation report](output/report.md). All ten orders are synthetic.
+The script turns a daily order export into a ranked [review queue](output/queue.csv), a [short alert](output/alert.txt) and a [reconciliation report](output/report.md). The preview below uses ten synthetic orders. The separate [historical replay](#historical-replay) covers 93,757 eligible Olist deliveries.
 
-> 13 Dec 2026, 09:00 Bangkok | 5 orders to review. 3 due by tomorrow. D104 first. Confirm pickup now (promised 2026-12-13).
+![Sample daily pickup alert at 09:00 Bangkok. Five orders need review and three are due by tomorrow. Check D104 first.](output/alert.png)
 
 | Rank | Order | Delivery due | Handoff overdue | Suggested action |
 | ---: | --- | --- | ---: | --- |
@@ -30,10 +30,11 @@ Use Python 3.11 or newer. The script only needs the standard library. Run these 
 
 ```bash
 python3 delivery_alert.py
+python3 preview.py
 python3 -m unittest -v
 ```
 
-For a comparison, remove the grace period or change the report cutoff.
+Open `output/preview.html` to see the alert. For a comparison, remove the grace period or change the report cutoff.
 
 ```bash
 python3 delivery_alert.py --grace 0 --output immediate
@@ -44,4 +45,29 @@ For a new daily snapshot, supply an export matching [orders.csv](orders.csv) and
 
 [Python source](delivery_alert.py) · [12 automated tests](test_delivery_alert.py)
 
-This independent portfolio demonstration was prepared with AI assistance. It uses no customer records or internal marketplace systems.
+## Historical replay
+
+**Checking promised dates identified 77 more late deliveries by the promised date than waiting 24 hours alone.** Average queue size rose from 28.30 to 28.47 orders per morning. This measures earlier detection. The historical data cannot tell us how many delays an intervention would prevent.
+
+| Rule at 09:00 each day | Mean orders per queue | Unique late deliveries flagged by promise date | Share of 6,458 late deliveries |
+| --- | ---: | ---: | ---: |
+| Review every overdue handoff | 36.89 | 1,533 | 23.74% |
+| Wait more than 24 hours | 28.30 | 1,163 | 18.01% |
+| Wait 24 hours unless due by tomorrow | 28.47 | 1,240 | 19.20% |
+
+I would use the combined rule if staff can check about 29 orders on an average day. A higher-capacity team could review every overdue handoff to catch more late deliveries. Even the broadest rule misses most delays. A useful next test would add signals after pickup, such as a long gap between carrier scans.
+
+### How to reproduce the comparison
+
+Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract the orders and order items CSVs into a folder. The [replay script](replay_olist.py) takes the folder path as its only argument.
+
+```bash
+python3 replay_olist.py ~/Downloads/olist
+```
+
+- **Cohort.** Start with 99,441 orders. Keep delivered orders with one seller, one shared handoff deadline and valid timestamps. The 93,757 eligible orders exclude cancellations. A delivery is late if it arrives after the promised calendar date.
+- **Clock.** Replay 727 daily snapshots, from 15 September 2016 through 11 September 2018. Read source timestamps as local wall time. A pickup after the cutoff remains invisible until a later snapshot. The actual delivery date is used only to score results.
+- **Workload.** Count an open order on each day it appears. The denominator includes quiet days. For coverage, count each order only once and require its first alert on or before the promised date.
+- **Why daily counts differ from a continuous check.** An order may miss handoff and be picked up before the next 09:00 check. With exact timestamps, 8,628 orders missed the handoff deadline and 4,316 missed it by over 24 hours. Of those 4,316 orders, 3,006 still arrived on time. Check pickup records before attributing delays to sellers.
+
+The code and write-up were prepared with AI assistance. The sample orders are fictional. Only aggregate historical results are shown. Olist's source data are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
