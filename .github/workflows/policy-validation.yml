@@ -2,9 +2,6 @@ name: Bilingual policy validation
 on:
   push:
     branches: [bilingual-policy-validation]
-    paths:
-      - 'policy-validation/**'
-      - '.github/workflows/policy-validation.yml'
 permissions:
   contents: read
 jobs:
@@ -24,4 +21,13 @@ jobs:
       - name: Run regression and boundary tests
         run: python -m unittest -v
       - name: Summarize recorded decisions
-        run: python evaluate.py
+        shell: bash
+        run: |
+          set -eo pipefail
+          python evaluate.py | tee results.json
+          {
+            echo "## Recorded synthetic policy decisions"
+            echo '```json'
+            cat results.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
