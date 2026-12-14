@@ -1,0 +1,23 @@
+test_all_paired_outputs (test_review.FlowTests.test_all_paired_outputs) ... ok
+test_bid_below_minimum (test_review.FlowTests.test_bid_below_minimum) ... ok
+test_blocked_approval_keeps_evidence (test_review.FlowTests.test_blocked_approval_keeps_evidence) ... ok
+test_isolation (test_review.FlowTests.test_isolation) ... ok
+test_match_still_pauses (test_review.FlowTests.test_match_still_pauses) ... ok
+test_no_double_decision (test_review.FlowTests.test_no_double_decision) ... ok
+test_no_scoring_label_in_tools (test_review.FlowTests.test_no_scoring_label_in_tools) ... ok
+test_no_source_check_no_decision (test_review.FlowTests.test_no_source_check_no_decision) ... ok
+test_overage_requires_review (test_review.FlowTests.test_overage_requires_review) ... ok
+test_restart_does_not_repeat_tools (test_review.FlowTests.test_restart_does_not_repeat_tools) ... ok
+test_short_delivery_has_source_pages (test_review.FlowTests.test_short_delivery_has_source_pages) ... ok
+test_two_competing_reviewers (test_review.FlowTests.test_two_competing_reviewers) ... ok
+test_unknown_capacity_is_not_zero (test_review.FlowTests.test_unknown_capacity_is_not_zero) ... ok
+test_unknown_fixture (test_review.FlowTests.test_unknown_fixture) ... ok
+test_review_round_trip (test_review.ServiceTests.test_review_round_trip) ... ok
+test_service_disagreement_requires_referral (test_review.ServiceTests.test_service_disagreement_requires_referral) ... ok
+test_unauthenticated (test_review.ServiceTests.test_unauthenticated) ... ok
+test_unknown_case (test_review.ServiceTests.test_unknown_case) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.353s
+
+OK

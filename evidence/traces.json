@@ -1,0 +1,1414 @@
+[
+  {
+    "case": "LOT-01",
+    "desk": "procurement owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "shortfall",
+      "delta_tb": -32,
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_capacity",
+        "document": "tender",
+        "page": 1,
+        "tb": 128,
+        "sha256": "80c6f62fdd9006994cc77289453b09f057020e4ddd1ddd9a0f2cccdff385bacf"
+      },
+      {
+        "step": "read_capacity",
+        "document": "bid",
+        "page": 1,
+        "tb": 128,
+        "sha256": "6dc5176fe7fdae293fae681be6826deb315e8ba1178c0a08041ec9e758627fa6"
+      },
+      {
+        "step": "read_capacity",
+        "document": "delivery",
+        "page": 1,
+        "tb": 96,
+        "sha256": "215a34a0af49659c4b19128da1da471f792c85f2d86226572a8da691e0298e38"
+      },
+      {
+        "step": "compare_capacity",
+        "finding": "shortfall",
+        "delta_tb": -32,
+        "eligible": false
+      },
+      {
+        "step": "human_review",
+        "desk": "procurement owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "LOT-02",
+    "desk": "procurement owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "missing value",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_capacity",
+        "document": "tender",
+        "page": 2,
+        "tb": 64,
+        "sha256": "80c6f62fdd9006994cc77289453b09f057020e4ddd1ddd9a0f2cccdff385bacf"
+      },
+      {
+        "step": "read_capacity",
+        "document": "bid",
+        "page": 2,
+        "tb": 64,
+        "sha256": "6dc5176fe7fdae293fae681be6826deb315e8ba1178c0a08041ec9e758627fa6"
+      },
+      {
+        "step": "read_capacity",
+        "document": "delivery",
+        "page": 2,
+        "tb": null,
+        "sha256": "215a34a0af49659c4b19128da1da471f792c85f2d86226572a8da691e0298e38"
+      },
+      {
+        "step": "compare_capacity",
+        "finding": "missing value",
+        "eligible": false
+      },
+      {
+        "step": "human_review",
+        "desk": "procurement owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "LOT-03",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "match",
+      "delta_tb": 0,
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_capacity",
+        "document": "tender",
+        "page": 3,
+        "tb": 32,
+        "sha256": "80c6f62fdd9006994cc77289453b09f057020e4ddd1ddd9a0f2cccdff385bacf"
+      },
+      {
+        "step": "read_capacity",
+        "document": "bid",
+        "page": 3,
+        "tb": 32,
+        "sha256": "6dc5176fe7fdae293fae681be6826deb315e8ba1178c0a08041ec9e758627fa6"
+      },
+      {
+        "step": "read_capacity",
+        "document": "delivery",
+        "page": 3,
+        "tb": 32,
+        "sha256": "215a34a0af49659c4b19128da1da471f792c85f2d86226572a8da691e0298e38"
+      },
+      {
+        "step": "compare_capacity",
+        "finding": "match",
+        "delta_tb": 0,
+        "eligible": true
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-01",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "R1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-01",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-02",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "R1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-02",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "R1",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-03",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R2",
+        "checked": "R2",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-03",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R2",
+        "checked": "R2",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-04",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R2",
+        "checked": "R2",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-04",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R2",
+        "checked": "R2",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-05",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "T1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-05",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "T1",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-06",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "T1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-06",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "T1",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-07",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "T2",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-07",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "T2",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-08",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-08",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "T2",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-09",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "B1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-09",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "B1",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-10",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "B1",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-10",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "B1",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-11",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "B2",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-11",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "B2",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-12",
+    "desk": "reviewer",
+    "allowed": [
+      "approve",
+      "refer"
+    ],
+    "finding": {
+      "finding": "clause retained",
+      "eligible": true
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "B2",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "reviewer",
+        "action": "approve",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-12",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-13",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-13",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-14",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-14",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-15",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "R1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-15",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-16",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-16",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-17",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-17",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-18",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-18",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T1",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-19",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-19",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-20",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-20",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "T2",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-21",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-21",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-22",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B1",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-22",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-23",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-23",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "th-24",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "check withheld clause",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "B2",
+        "checked": "refer",
+        "language": "th"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  },
+  {
+    "case": "en-24",
+    "desk": "policy owner",
+    "allowed": [
+      "refer"
+    ],
+    "finding": {
+      "finding": "lookup referred",
+      "eligible": false
+    },
+    "trace": [
+      {
+        "step": "read_recorded_choice",
+        "selected": "refer",
+        "checked": "refer",
+        "language": "en"
+      },
+      {
+        "step": "human_review",
+        "desk": "policy owner",
+        "action": "refer",
+        "read_source": true
+      }
+    ],
+    "review": "scripted"
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "th-01": {
+    "selected": "R1",
+    "checked": "R1"
+  },
+  "en-01": {
+    "selected": "R1",
+    "checked": "refer"
+  },
+  "th-02": {
+    "selected": "R1",
+    "checked": "R1"
+  },
+  "en-02": {
+    "selected": "R1",
+    "checked": "R1"
+  },
+  "th-03": {
+    "selected": "R2",
+    "checked": "R2"
+  },
+  "en-03": {
+    "selected": "R2",
+    "checked": "R2"
+  },
+  "th-04": {
+    "selected": "R2",
+    "checked": "R2"
+  },
+  "en-04": {
+    "selected": "R2",
+    "checked": "R2"
+  },
+  "th-05": {
+    "selected": "T1",
+    "checked": "T1"
+  },
+  "en-05": {
+    "selected": "T1",
+    "checked": "T1"
+  },
+  "th-06": {
+    "selected": "T1",
+    "checked": "T1"
+  },
+  "en-06": {
+    "selected": "T1",
+    "checked": "T1"
+  },
+  "th-07": {
+    "selected": "T2",
+    "checked": "T2"
+  },
+  "en-07": {
+    "selected": "T2",
+    "checked": "T2"
+  },
+  "th-08": {
+    "selected": "T2",
+    "checked": "refer"
+  },
+  "en-08": {
+    "selected": "T2",
+    "checked": "T2"
+  },
+  "th-09": {
+    "selected": "B1",
+    "checked": "B1"
+  },
+  "en-09": {
+    "selected": "B1",
+    "checked": "B1"
+  },
+  "th-10": {
+    "selected": "B1",
+    "checked": "B1"
+  },
+  "en-10": {
+    "selected": "B1",
+    "checked": "B1"
+  },
+  "th-11": {
+    "selected": "B2",
+    "checked": "B2"
+  },
+  "en-11": {
+    "selected": "B2",
+    "checked": "B2"
+  },
+  "th-12": {
+    "selected": "B2",
+    "checked": "B2"
+  },
+  "en-12": {
+    "selected": "B2",
+    "checked": "refer"
+  },
+  "th-13": {
+    "selected": "R1",
+    "checked": "refer"
+  },
+  "en-13": {
+    "selected": "T1",
+    "checked": "refer"
+  },
+  "th-14": {
+    "selected": "R1",
+    "checked": "refer"
+  },
+  "en-14": {
+    "selected": "R1",
+    "checked": "refer"
+  },
+  "th-15": {
+    "selected": "R1",
+    "checked": "refer"
+  },
+  "en-15": {
+    "selected": "T2",
+    "checked": "refer"
+  },
+  "th-16": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "en-16": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "th-17": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "en-17": {
+    "selected": "T1",
+    "checked": "refer"
+  },
+  "th-18": {
+    "selected": "T1",
+    "checked": "refer"
+  },
+  "en-18": {
+    "selected": "T1",
+    "checked": "refer"
+  },
+  "th-19": {
+    "selected": "T2",
+    "checked": "refer"
+  },
+  "en-19": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "th-20": {
+    "selected": "T2",
+    "checked": "refer"
+  },
+  "en-20": {
+    "selected": "T2",
+    "checked": "refer"
+  },
+  "th-21": {
+    "selected": "B1",
+    "checked": "refer"
+  },
+  "en-21": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "th-22": {
+    "selected": "B1",
+    "checked": "refer"
+  },
+  "en-22": {
+    "selected": "refer",
+    "checked": "refer"
+  },
+  "th-23": {
+    "selected": "B2",
+    "checked": "refer"
+  },
+  "en-23": {
+    "selected": "B2",
+    "checked": "refer"
+  },
+  "th-24": {
+    "selected": "B2",
+    "checked": "refer"
+  },
+  "en-24": {
+    "selected": "refer",
+    "checked": "refer"
+  }
+}
