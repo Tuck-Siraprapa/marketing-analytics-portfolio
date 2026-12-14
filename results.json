@@ -1,0 +1,1176 @@
+{
+  "seeded_controls": {
+    "matched": 26,
+    "total": 30,
+    "percent": 86.7,
+    "cases": [
+      {
+        "case": "discount/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/9999",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/10000",
+        "match": true,
+        "sql": [
+          500,
+          0
+        ],
+        "python": [
+          500,
+          0
+        ]
+      },
+      {
+        "case": "discount/10001",
+        "match": true,
+        "sql": [
+          500,
+          0
+        ],
+        "python": [
+          500,
+          0
+        ]
+      },
+      {
+        "case": "discount/10010",
+        "match": true,
+        "sql": [
+          501,
+          0
+        ],
+        "python": [
+          501,
+          0
+        ]
+      },
+      {
+        "case": "discount/49999",
+        "match": true,
+        "sql": [
+          2500,
+          0
+        ],
+        "python": [
+          2500,
+          0
+        ]
+      },
+      {
+        "case": "discount/50000",
+        "match": false,
+        "sql": [
+          5000,
+          0
+        ],
+        "python": [
+          2500,
+          0
+        ]
+      },
+      {
+        "case": "discount/50005",
+        "match": true,
+        "sql": [
+          5001,
+          0
+        ],
+        "python": [
+          5001,
+          0
+        ]
+      },
+      {
+        "case": "discount/50015",
+        "match": true,
+        "sql": [
+          5002,
+          0
+        ],
+        "python": [
+          5002,
+          0
+        ]
+      },
+      {
+        "case": "alert/-1/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/0/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/1/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86399/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86400/0/0",
+        "match": false,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "alert/86401/0/0",
+        "match": true,
+        "sql": [
+          0,
+          1
+        ],
+        "python": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "alert/172800/0/0",
+        "match": true,
+        "sql": [
+          0,
+          1
+        ],
+        "python": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "alert/86401/1/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86401/0/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86401/1/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "stock/single",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 9,
+            "reservations": [
+              [
+                "X",
+                1
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 9,
+            "reservations": [
+              [
+                "X",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/empty_stock",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 0,
+            "reservations": [
+              [
+                "X",
+                10
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 0,
+            "reservations": [
+              [
+                "X",
+                10
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/oversell",
+        "match": true,
+        "sql": [
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/zero",
+        "match": true,
+        "sql": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/negative",
+        "match": true,
+        "sql": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/competing_orders",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          },
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          },
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/retry",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          },
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          },
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/conflict",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          },
+          {
+            "status": "CONFLICT",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          },
+          {
+            "status": "CONFLICT",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/failure_retry",
+        "match": false,
+        "sql": [
+          {
+            "status": "POSTING_FAILED",
+            "stock": 10,
+            "reservations": []
+          },
+          {
+            "status": "OK",
+            "stock": 6,
+            "reservations": [
+              [
+                "X",
+                4
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "POSTING_FAILED",
+            "stock": 6,
+            "reservations": []
+          },
+          {
+            "status": "OK",
+            "stock": 2,
+            "reservations": [
+              [
+                "X",
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/prior_commit",
+        "match": false,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          },
+          {
+            "status": "POSTING_FAILED",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          },
+          {
+            "status": "POSTING_FAILED",
+            "stock": 5,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "translation": {
+    "matched": 30,
+    "total": 30,
+    "percent": 100.0,
+    "cases": [
+      {
+        "case": "discount/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/9999",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "discount/10000",
+        "match": true,
+        "sql": [
+          500,
+          0
+        ],
+        "python": [
+          500,
+          0
+        ]
+      },
+      {
+        "case": "discount/10001",
+        "match": true,
+        "sql": [
+          500,
+          0
+        ],
+        "python": [
+          500,
+          0
+        ]
+      },
+      {
+        "case": "discount/10010",
+        "match": true,
+        "sql": [
+          501,
+          0
+        ],
+        "python": [
+          501,
+          0
+        ]
+      },
+      {
+        "case": "discount/49999",
+        "match": true,
+        "sql": [
+          2500,
+          0
+        ],
+        "python": [
+          2500,
+          0
+        ]
+      },
+      {
+        "case": "discount/50000",
+        "match": true,
+        "sql": [
+          5000,
+          0
+        ],
+        "python": [
+          5000,
+          0
+        ]
+      },
+      {
+        "case": "discount/50005",
+        "match": true,
+        "sql": [
+          5001,
+          0
+        ],
+        "python": [
+          5001,
+          0
+        ]
+      },
+      {
+        "case": "discount/50015",
+        "match": true,
+        "sql": [
+          5002,
+          0
+        ],
+        "python": [
+          5002,
+          0
+        ]
+      },
+      {
+        "case": "alert/-1/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/0/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/1/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86399/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86400/0/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86401/0/0",
+        "match": true,
+        "sql": [
+          0,
+          1
+        ],
+        "python": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "alert/172800/0/0",
+        "match": true,
+        "sql": [
+          0,
+          1
+        ],
+        "python": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "alert/86401/1/0",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86401/0/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "alert/86401/1/1",
+        "match": true,
+        "sql": [
+          0,
+          0
+        ],
+        "python": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "stock/single",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 9,
+            "reservations": [
+              [
+                "X",
+                1
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 9,
+            "reservations": [
+              [
+                "X",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/empty_stock",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 0,
+            "reservations": [
+              [
+                "X",
+                10
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 0,
+            "reservations": [
+              [
+                "X",
+                10
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/oversell",
+        "match": true,
+        "sql": [
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/zero",
+        "match": true,
+        "sql": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/negative",
+        "match": true,
+        "sql": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ],
+        "python": [
+          {
+            "status": "INVALID_QUANTITY",
+            "stock": 10,
+            "reservations": []
+          }
+        ]
+      },
+      {
+        "case": "stock/competing_orders",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          },
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          },
+          {
+            "status": "INSUFFICIENT_STOCK",
+            "stock": 3,
+            "reservations": [
+              [
+                "X",
+                7
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/retry",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          },
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          },
+          {
+            "status": "OK",
+            "stock": 4,
+            "reservations": [
+              [
+                "X",
+                6
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/conflict",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          },
+          {
+            "status": "CONFLICT",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          },
+          {
+            "status": "CONFLICT",
+            "stock": 7,
+            "reservations": [
+              [
+                "X",
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/failure_retry",
+        "match": true,
+        "sql": [
+          {
+            "status": "POSTING_FAILED",
+            "stock": 10,
+            "reservations": []
+          },
+          {
+            "status": "OK",
+            "stock": 6,
+            "reservations": [
+              [
+                "X",
+                4
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "POSTING_FAILED",
+            "stock": 10,
+            "reservations": []
+          },
+          {
+            "status": "OK",
+            "stock": 6,
+            "reservations": [
+              [
+                "X",
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": "stock/prior_commit",
+        "match": true,
+        "sql": [
+          {
+            "status": "OK",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          },
+          {
+            "status": "POSTING_FAILED",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          }
+        ],
+        "python": [
+          {
+            "status": "OK",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          },
+          {
+            "status": "POSTING_FAILED",
+            "stock": 8,
+            "reservations": [
+              [
+                "X",
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

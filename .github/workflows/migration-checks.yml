@@ -1,0 +1,34 @@
+name: SQL to Python migration checks
+on:
+  push:
+    branches: [migration-validation]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the CI test runner
+        run: python -m pip install 'pytest>=8,<10'
+      - name: Run differential tests and independent assertions
+        run: python -m pytest -q test_migration.py
+      - name: Check the recorded results and write the summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python compare.py | tee comparison.txt
+          git diff --exit-code -- results.json
+          {
+            echo '## SQL to Python behavior comparison'
+            echo 'The negative controls contain three deliberate defects.'
+            echo '```text'
+            cat comparison.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
