@@ -22,7 +22,11 @@ From the root of the `migration-validation` branch, run one command with Python 
 python3 run_demo.py
 ```
 
-The demo runs locally with the Python standard library. It needs no API key, network access or customer data. It runs 14 automated tests, replays the repairs and regenerates [the report](RESULTS.md) and [all 30 case comparisons](results.json). GitHub Actions also runs pytest and checks that both files reproduce exactly.
+The demo runs locally with the Python standard library. It needs no API key, network access or customer data. It runs 14 automated tests, replays the repairs and regenerates [the report](RESULTS.md) and [all 30 case comparisons](results.json).
+
+### What CI verifies
+
+GitHub Actions runs pytest and the demo. It replays the three [recorded edits](repair_steps.json) without calling Codex. The workflow checks that each edit fixes at least one failing case without breaking a passing case and that both results files match the committed versions exactly.
 
 ## Three deliberate faults, four failures
 
