@@ -1,0 +1,39 @@
+[
+  {
+    "query": "stock debit posting_failed rollback",
+    "section": "inventory debit and posting failure",
+    "edit": {
+      "site": "posting",
+      "value": "raise"
+    },
+    "resolved": [
+      "stock/failure_retry",
+      "stock/prior_commit"
+    ],
+    "matched": 28
+  },
+  {
+    "query": "discount rate at subtotal 50000",
+    "section": "discount tiers and rounding",
+    "edit": {
+      "site": "tier",
+      "value": ">="
+    },
+    "resolved": [
+      "discount/50000"
+    ],
+    "matched": 29
+  },
+  {
+    "query": "alert on seconds_late 86400",
+    "section": "late pickup alert",
+    "edit": {
+      "site": "pickup",
+      "value": ">"
+    },
+    "resolved": [
+      "alert/86400/0/0"
+    ],
+    "matched": 30
+  }
+]
