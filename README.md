@@ -1,28 +1,36 @@
-# Customer analytics and machine learning
+# Next-month default scorecard
 
-These projects ask when a model changes a decision. Each example uses public or simulated data and explains the comparison behind the recommendation.
+**Finding.** The model predicted 21.98% defaults overall against 22.12% observed. That close average hides a problem in the middle risk band. The model predicted about 245 defaults among 1,816 accounts, but 302 defaulted. Investigate this 3.16 percentage point gap and validate on a later cohort before considering lending use.
 
-## Which customers should receive a call?
+[Two-page validation memo](Credit_Scorecard_Validation_Memo.pdf) · [Scorecard code](scorecard.py) · [Independent checks](verify.py) · [Calibration by band](calibration.csv)
 
-[Term-deposit targeting and Power BI report](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/power-bi/README.md) · UCI Bank Marketing
+| Test on 9,000 accounts | Result |
+|---|---:|
+| ROC-AUC | 0.758 |
+| Gini | 0.516 |
+| KS | 0.398 |
+| Brier score | 0.1403 |
+| Train vs. test PSI | 0.00032 |
 
-The top 10% of prospects by score had a subscription rate of **41.3%**, compared with **11.7%** across the full test set. The model excluded call duration because it would be unknown at decision time. A randomized call versus no-call pilot would measure how many extra deposits the outreach generates.
+## Model and limits
 
-## Which offer should appear first?
+Logistic regression uses repayment history, credit limit, bill utilization and payment amount. Fixed bins and training-only weight of evidence keep test labels out of model fitting. The score is 600 at 20:1 good-to-bad odds. Each additional 20 points doubles those odds.
 
-[Mobile offer ranking notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/mobile-offer-ranking.ipynb) · Udacity and Starbucks rewards simulation
+The stratified random split covers one historical cohort. PSI measures similarity across splits only. It cannot demonstrate stability over time.
 
-Personalization improved response ROC-AUC from **0.602 to 0.708** across 15,617 later deliveries. For 3,366 members with two offers, first-choice completion was nearly unchanged. I would keep the popularity rule until a randomized test shows that changing the order helps.
+Increasing the odds of default by 50% changes each probability p to 1.5p / (1 + 0.5p). With NT$10,000 exposure per account and 45% loss severity, illustrative one-month loss rises from NT$8.90 million to NT$11.33 million. This is a sensitivity test outside IFRS 9.
 
-## Should a retailer email only the top 30%?
+## Reproduce
 
-[Uplift modeling notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/hillstrom-uplift.ipynb) · Hillstrom randomized email experiment
+Use Python 3.12. Save the [CSV mirror](https://github.com/baopuzi/Credit_Default/blob/master/UCI_Credit_Card.csv) as UCI_Credit_Card.csv beside scorecard.py. Run these commands in that directory.
 
-For every 1,000 eligible customers, the holdout estimates suggest **7.29 extra purchases** from emailing everyone and **2.57** from emailing the top 30% by predicted uplift. When contact costs are low and the goal is total purchases, I would keep the full audience.
+```bash
+python -m pip install -r requirements.txt
+python verify.py
+```
 
-Both notebooks include data sources, setup instructions and results. I reviewed the AI-assisted code and checked the outputs.
+The verification script runs the model, reconstructs points and probabilities, checks ranking and calibration, and recomputes the loss scenarios. It writes points.csv, information_value.csv and calibration.csv.
 
-## More work samples
+Data from I. Yeh (2009), [Default of Credit Card Clients](https://doi.org/10.24432/C55S3H), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Results are derived from the CSV mirror.
 
-- [Customer churn and marketing analytics](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/README.md) includes a churn model evaluated on IBM Telco data, SQL experiments and hotel pricing analysis.
-- [Thai and English refund policy checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/bilingual-policy-validation/policy-validation/README.md) covers 24 simulated scenarios in both languages. The check withheld all 17 unsupported drafts and three valid ones. I would keep a person responsible for the final reply.
+Independent case study with AI assistance. AI generated the initial code and memo. I ran the model and checked the calculations. This educational example uses public data only.
