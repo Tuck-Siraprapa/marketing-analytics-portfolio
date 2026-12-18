@@ -1,0 +1,7 @@
+scenario,accounts,base_alerts,history_alerts
+delayed_relay,4,0,0
+fewer_senders,4,0,0
+group_collection,5,5,5
+rapid_relay,12,12,12
+regular_merchant,25,25,0
+routine,1950,0,0

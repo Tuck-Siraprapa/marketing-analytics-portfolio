@@ -1,28 +1,40 @@
-# Customer analytics and machine learning
+# Fraud analytics with BigQuery SQL
 
-These projects ask when a model changes a decision. Each example uses public or simulated data and explains the comparison behind the recommendation.
+## Which transfers deserve a closer look?
+Siraprapa Sanpa-arsa · Fraud analytics portfolio · December 2026
 
-## Which customers should receive a call?
+[Read the one-page case study](Fraud_Analytics_Case_Study.pdf) · [View GoogleSQL](fraud.sql) · [Inspect results](results/comparison.csv) · [Review tests](verify.py)
 
-[Term-deposit targeting and Power BI report](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/power-bi/README.md) · UCI Bank Marketing
+Across 57,492 synthetic transfers, comparing sender counts with each account’s history reduced false alerts from 30 to 5. Both rules missed 8 of 20 scripted cases.
 
-The top 10% of prospects by score had a subscription rate of **41.3%**, compared with **11.7%** across the full test set. The model excluded call duration because it would be unknown at decision time. A randomized call versus no-call pilot would measure how many extra deposits the outreach generates.
+**Recommendation** Test a history check in a parallel review queue. A rapid transfer alone can describe a merchant settling receipts or a group splitting a bill. Never restrict an account on this score alone.
 
-## Which offer should appear first?
+## Reproduce the analysis
 
-[Mobile offer ranking notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/mobile-offer-ranking.ipynb) · Udacity and Starbucks rewards simulation
+* Google BigQuery — paste all of fraud.sql into the GoogleSQL editor in a project with query permissions and run as one multi-statement script. It creates temporary tables only. No dataset import, personal data or credentials are bundled. Normal usage charges may apply. Inspect the four final SELECT results in order.
+* Local — from this directory in a Python 3.11+ virtual environment run `python -m pip install -r requirements.txt`, then `python verify.py` with assertions enabled. SQLGlot translates GoogleSQL to DuckDB. Python checks replace BigQuery ASSERTs locally. The four CSVs in results/ are regenerated. The script checks coverage, uniqueness, amounts, expected queue membership, a trace, delays and merchant histories.
+* Execution record — generated with AI assistance and tested locally only. No BigQuery service run or production performance claim. The local adapter checks logic, not Google Cloud permissions, cost or engine compatibility.
 
-Personalization improved response ROC-AUC from **0.602 to 0.708** across 15,617 later deliveries. For 3,366 members with two offers, first-choice completion was nearly unchanged. I would keep the popularity rule until a randomized test shows that changing the order helps.
+## Design
 
-## Should a retailer email only the top 30%?
+2,000 focal accounts × 14 days. Each has inbound payments from external parties followed by one outgoing payment daily. The ledger contains 57,492 transfers. Each row records account, day, minute after midnight, direction, external party and positive whole THB. Only focal accounts are scored. Day 14 is evaluated after close. Days 1–13 set the mean daily distinct sender count. Scenario labels enter evaluation only after scoring.
 
-[Uplift modeling notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/hillstrom-uplift.ipynb) · Hillstrom randomized email experiment
+The base rule requires at least four senders and at least 90% of daily receipts paid out within (0, 30] minutes after the last receipt. The second rule also requires at least three times the account's historical mean sender count. These illustrative thresholds were chosen for the exercise. The queue sorts by outgoing value, not estimated fraud probability.
 
-For every 1,000 eligible customers, the holdout estimates suggest **7.29 extra purchases** from emailing everyone and **2.57** from emailing the top 30% by predicted uplift. When contact costs are low and the goal is total purchases, I would keep the full audience.
+| Rule | Alerts | Scripted hits | False alerts | Missed | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 42 | 12 | 30 | 8 | 28.6% | 60% |
+| With history | 17 | 12 | 5 | 8 | 70.6% | 60% |
 
-Both notebooks include data sources, setup instructions and results. I reviewed the AI-assisted code and checked the outputs.
+See results/comparison.csv for counts, segments.csv for failure modes, queue.csv for reviewer inputs and traces.csv for event sequences.
 
-## More work samples
+## Investigator notes
 
-- [Customer churn and marketing analytics](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/README.md) includes a churn model evaluated on IBM Telco data, SQL experiments and hotel pricing analysis.
-- [Thai and English refund policy checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/bilingual-policy-validation/policy-validation/README.md) covers 24 simulated scenarios in both languages. The check withheld all 17 unsupported drafts and three valid ones. I would keep a person responsible for the final reply.
+* Account 1 received THB 6,095 from five senders (usual count 1). THB 5,995 left at 09:20 after the last receipt at 09:10. Check the recipient relationship, prior links and stated purpose before escalation.
+* Account 21 normally receives from five senders. The history rule filtered this account and 24 similar regular merchants. Review a sample of suppressed cases for compromised merchants.
+* Account 46 collected group payments. Its five senders and rapid payout resemble account 1. Purpose is a scenario label unavailable to scoring. Seek independent corroboration.
+* Four target accounts had three senders and four paid out after 75 minutes. Test each threshold separately on later labeled periods and measure incremental true cases per review hour.
+
+## Limits
+
+Cases are deliberately constructed, including the benign lookalikes. These metrics cannot estimate real-world detection. There is no attribution of specific funds. The script assumes complete active days, a single daily payout and no reversals. For real data, retain zero-activity days, handle new accounts separately, include accounts without outflows, reconcile duplicates and reversals, and evaluate rolling windows across midnight. Validate on later adjudicated cases with sampled non-alerts before use.
