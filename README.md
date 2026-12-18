@@ -3,19 +3,25 @@
 ## Which transfers deserve a closer look?
 Siraprapa Sanpa-arsa · Fraud analytics portfolio · December 2026
 
-[Single-query GoogleSQL](BigQuery_Sandbox.sql) · [Read the one-page case study](Fraud_Analytics_Case_Study.pdf) · [Full script](fraud.sql) · [Inspect results](results/comparison.csv) · [Review tests](verify.py)
+[Single-query GoogleSQL](BigQuery_Sandbox.sql) · [Read the one-page case study](Fraud_Analytics_Case_Study.pdf) · [Full script](fraud.sql) · [BigQuery results](results/bigquery.csv) · [Review tests](verify.py)
 
 Across 57,492 synthetic transfers, comparing sender counts with each account’s history reduced false alerts from 30 to 5. Both rules missed 8 of 20 scripted cases.
 
 **Recommendation** Test a history check in a parallel review queue. A rapid transfer alone can describe a merchant settling receipts or a group splitting a bill. Never restrict an account on this score alone.
 
+## BigQuery verification
+
+I ran the single-query version in Google BigQuery and compared the two exported rows with a local DuckDB run. All nine numeric fields matched for each rule. The [result values](results/bigquery.csv) are from the BigQuery export. The screenshot documents query completion.
+
+![Completed query in BigQuery Studio](results/bigquery-completed.webp)
+
 ## Reproduce the analysis
 
-For a single results table, paste [BigQuery_Sandbox.sql](BigQuery_Sandbox.sql) into BigQuery Studio. It generates the same synthetic transfers in memory without uploading a CSV or creating tables. Confirm the sandbox notice and inspect the estimated bytes before running. The comparison below is from local DuckDB checks only.
+For a single results table, paste [BigQuery_Sandbox.sql](BigQuery_Sandbox.sql) into BigQuery Studio. It generates the same synthetic transfers in memory without uploading a CSV or creating tables. Confirm the sandbox notice and inspect the estimated bytes before running. The results below match the exported BigQuery values.
 
 * Google BigQuery — paste all of fraud.sql into the GoogleSQL editor in a project with query permissions and run as one multi-statement script. It creates temporary tables only. No dataset import, personal data or credentials are bundled. Normal usage charges may apply. Inspect the four final SELECT results in order.
 * Local — from this directory in a Python 3.11+ virtual environment run `python -m pip install -r requirements.txt`, then `python verify.py` with assertions enabled. SQLGlot translates GoogleSQL to DuckDB. Python checks replace BigQuery ASSERTs locally. The four CSVs in results/ are regenerated. The script checks coverage, uniqueness, amounts, expected queue membership, a trace, delays and merchant histories.
-* Execution record — generated with AI assistance and tested locally only. No BigQuery service run or production performance claim. The local adapter checks logic, not Google Cloud permissions, cost or engine compatibility.
+* Scope — the single-query version ran in BigQuery. The full multi-statement script was tested locally using SQLGlot and DuckDB. This AI-assisted exercise uses only synthetic data.
 
 ## Design
 
