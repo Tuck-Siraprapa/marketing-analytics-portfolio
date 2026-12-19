@@ -12,6 +12,28 @@ This local engineering sample sends **50,550 synthetic purchase messages** throu
 | Daily channel totals after both runs | 4 |
 | Reconciled value | THB 125,030,250.00 |
 
+## Run the full check
+
+With the [prerequisites](#reproduce) installed and the environment active, run this from the settlement directory.
+
+```bash
+bash run.sh
+```
+
+This runs the 16 tests, starts temporary services, executes the DAG twice and verifies the result. A successful run ends with `"replays_match": true` in the JSON report. See the [test output](results/tests.txt) and [two-run reconciliation](results/replay.json).
+
+## Airflow task dependencies
+
+```mermaid
+flowchart TD
+    A["produce · Redact emails and send to Kafka"] --> B["stage · Validate, deduplicate and quarantine"]
+    B --> C["reconcile · Check rows and totals against DuckDB"]
+    C --> D["commit · Replace daily totals and write the audit record"]
+    D --> E["export · Verify four rows in the BigQuery emulator"]
+```
+
+Every task requires its predecessor to succeed. A failed reconciliation prevents settlement. A failed export can retry against the committed summary without duplicating daily totals.
+
 ## Where a mistake would show up
 
 A retry could double the day. Two offsetting errors could leave the total unchanged. A new upstream field could also expose personal information. This sample exercises all three cases.
@@ -30,15 +52,13 @@ Tested on Linux x86-64 with Python 3.12, Java 21, [Kafka 3.9.1 for Scala 2.13](h
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.lock
-source env.sh
-python -m pytest -q
 export KAFKA_HOME=/absolute/path/to/kafka_2.13-3.9.1
 export BQ_EMULATOR=/absolute/path/to/bigquery-emulator-linux-amd64
 bash run.sh
 ```
 
-Use free loopback ports 19092, 19093, 9050 and 9060. The script manages a temporary KRaft broker and an in-memory emulator. It initializes a private Airflow metadata directory and runs DAG.test twice. Check .data/replay.json for distinct topics, matching totals, two audit records for those runs and successful read-back. No GCP login or card data is required. The [16 local tests](results/tests.txt) run separately from the two broker-backed runs.
+Use free loopback ports 19092, 19093, 9050 and 9060. The script manages a temporary KRaft broker and an in-memory emulator. It initializes a private Airflow metadata directory and runs DAG.test twice. Check .data/replay.json for distinct topics, matching totals, two audit records for those runs and successful read-back. No GCP login or card data is required. To run just the tests, use `source env.sh && python -m pytest -q` after activating the environment.
 
-## Scope and provenance
+## Scope
 
-This AI-generated portfolio demonstration uses a real local broker and Airflow test execution. It exercises bounded message replay, without a continuously running scheduler, event-time windows or a managed cloud deployment. Single-partition fixtures and in-memory deduplication keep the example reproducible. A live feed would need persistent keyed state, offset checkpoints, late-event handling and independent control totals. No claim of bank deployment, live customer impact or exactly-once transport is intended.
+The demo uses a local Kafka broker and Airflow’s DAG test runner. It exercises bounded message replay, without a continuously running scheduler, event-time windows or a managed cloud deployment. Single-partition fixtures and in-memory deduplication keep the example reproducible. A live feed would need persistent keyed state, offset checkpoints, late-event handling and independent control totals. No claim of bank deployment, live customer impact or exactly-once transport is intended.

@@ -12,6 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p .data
+python -m pytest -q | tee .data/tests.txt
 sed "s|^log.dirs=.*|log.dirs=$tmp/kraft|" kraft.properties > "$tmp/server.properties"
 "$BQ_EMULATOR" --host=127.0.0.1 --project=cardflow --dataset=demo >.data/emulator.log 2>&1 &
 emulator=$!
