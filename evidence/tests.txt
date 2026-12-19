@@ -1,0 +1,15 @@
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_alert (test_ops.Checks.test_alert) ... ok
+test_contract (test_ops.Checks.test_contract) ... ok
+test_disjoint (test_ops.Checks.test_disjoint) ... ok
+test_gate (test_ops.Checks.test_gate) ... ok
+test_no_release (test_ops.Checks.test_no_release) ... ok
+test_roundtrip (test_ops.Checks.test_roundtrip) ... ok
+test_switch (test_ops.Checks.test_switch) ... ok
+test_tamper (test_ops.Checks.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.280s
+
+OK

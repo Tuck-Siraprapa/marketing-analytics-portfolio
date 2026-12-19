@@ -1,0 +1,117 @@
+{
+  "sizes": [
+    1078,
+    359,
+    360
+  ],
+  "baseline": "8c005f77ad4055a070ab24fdb5f39759105cbf662379d32049067e709662d522",
+  "candidate": "e6f757bab38e349b980cd5f77242bf0c66f8488dccdcb766ee19fb6ce9c37268",
+  "validation": [
+    {
+      "normal": {
+        "accuracy": 0.9610027855153204,
+        "macro_f1": 0.9606959551912455
+      },
+      "dim": {
+        "accuracy": 0.1615598885793872,
+        "macro_f1": 0.09274034141958669
+      }
+    },
+    {
+      "normal": {
+        "accuracy": 0.9610027855153204,
+        "macro_f1": 0.9608902282336336
+      },
+      "dim": {
+        "accuracy": 0.9610027855153204,
+        "macro_f1": 0.9602527453517775
+      }
+    }
+  ],
+  "held_out": [
+    {
+      "normal": {
+        "accuracy": 0.9555555555555556,
+        "macro_f1": 0.955791262921751
+      },
+      "dim": {
+        "accuracy": 0.16944444444444445,
+        "macro_f1": 0.10583025648599417
+      }
+    },
+    {
+      "normal": {
+        "accuracy": 0.9611111111111111,
+        "macro_f1": 0.961355666182419
+      },
+      "dim": {
+        "accuracy": 0.95,
+        "macro_f1": 0.949951364039652
+      }
+    }
+  ],
+  "replay": [
+    {
+      "n": 359,
+      "correct": 345,
+      "review": 30,
+      "p95_ms": 12.83,
+      "monitor": {
+        "version": "8c005f77ad4055a070ab24fdb5f39759105cbf662379d32049067e709662d522",
+        "requests": {
+          "200": 359
+        },
+        "samples": 100,
+        "mean_intensity": 4.9065625,
+        "reference": 4.888871173469388,
+        "drift": false
+      }
+    },
+    {
+      "n": 359,
+      "correct": 58,
+      "review": 196,
+      "p95_ms": 10.9,
+      "monitor": {
+        "version": "8c005f77ad4055a070ab24fdb5f39759105cbf662379d32049067e709662d522",
+        "requests": {
+          "200": 718
+        },
+        "samples": 100,
+        "mean_intensity": 0.90671875,
+        "reference": 4.888871173469388,
+        "drift": true
+      }
+    },
+    {
+      "n": 359,
+      "correct": 345,
+      "review": 28,
+      "p95_ms": 9.46,
+      "monitor": {
+        "version": "e6f757bab38e349b980cd5f77242bf0c66f8488dccdcb766ee19fb6ce9c37268",
+        "requests": {
+          "200": 1077
+        },
+        "samples": 100,
+        "mean_intensity": 0.90671875,
+        "reference": 4.888871173469388,
+        "drift": true
+      }
+    }
+  ],
+  "rollback": true,
+  "restored": true,
+  "invalid_rejected": true,
+  "final": {
+    "version": "e6f757bab38e349b980cd5f77242bf0c66f8488dccdcb766ee19fb6ce9c37268",
+    "requests": {
+      "200": 1078,
+      "422": 1
+    },
+    "samples": 100,
+    "mean_intensity": 0.90671875,
+    "reference": 4.888871173469388,
+    "drift": true
+  }
+}
