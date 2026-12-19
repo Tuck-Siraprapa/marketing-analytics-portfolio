@@ -1,0 +1,86 @@
+{
+  "replays_match": true,
+  "runs": [
+    {
+      "tasks": {
+        "produce": "success",
+        "stage": "success",
+        "reconcile": "success",
+        "commit": "success",
+        "export": "success"
+      },
+      "result": {
+        "topic": "cardflow-b698125ff1ee452b913b6fef688376f6",
+        "count": 50550,
+        "day": "2026-12-01",
+        "accepted": 50000,
+        "rejected": 50,
+        "duplicates": 500,
+        "summary": [
+          {
+            "channel": "app",
+            "transactions": 12500,
+            "satang": 3126275000
+          },
+          {
+            "channel": "store",
+            "transactions": 12500,
+            "satang": 3125250000
+          },
+          {
+            "channel": "wallet",
+            "transactions": 12500,
+            "satang": 3126237500
+          },
+          {
+            "channel": "web",
+            "transactions": 12500,
+            "satang": 3125262500
+          }
+        ],
+        "verified_destination_rows": 4
+      }
+    },
+    {
+      "tasks": {
+        "produce": "success",
+        "stage": "success",
+        "reconcile": "success",
+        "commit": "success",
+        "export": "success"
+      },
+      "result": {
+        "topic": "cardflow-fcbc2720de16409d9ae0bec7e5b49994",
+        "count": 50550,
+        "day": "2026-12-01",
+        "accepted": 50000,
+        "rejected": 50,
+        "duplicates": 500,
+        "summary": [
+          {
+            "channel": "app",
+            "transactions": 12500,
+            "satang": 3126275000
+          },
+          {
+            "channel": "store",
+            "transactions": 12500,
+            "satang": 3125250000
+          },
+          {
+            "channel": "wallet",
+            "transactions": 12500,
+            "satang": 3126237500
+          },
+          {
+            "channel": "web",
+            "transactions": 12500,
+            "satang": 3125262500
+          }
+        ],
+        "verified_destination_rows": 4
+      }
+    }
+  ],
+  "total_satang": 12503025000
+}
