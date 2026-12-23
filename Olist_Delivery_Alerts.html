@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist | When should a pickup alert skip the wait?</title>
+<style>
+*{box-sizing:border-box}body{background:#edf4f4;color:#15354a;font:16px/1.45 system-ui;margin:0}main{max-width:860px;margin:2em auto;background:white;padding:4%;border-top:7px solid #047168}header,h2,summary{font-weight:700;color:#006c63}header{font-size:.8em;letter-spacing:.1em}h1{font-size:2em;line-height:1.15;margin:.55em 0}h2{font-size:1.14em;margin:1.35em 0 .35em}p{margin:.5em 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.6em .35em;border-bottom:1px solid #d2dede}th:first-child{text-align:left}thead{font-size:.85em}tbody tr:last-child,aside{background:#e5f5ef}aside{padding:14px 18px;margin:16px 0;border-left:4px solid #08776d}footer,details{font-size:.84em;color:#435b69;margin-top:1.25em}summary{cursor:pointer}pre{white-space:pre-wrap}a{color:#006c63}@media(max-width:540px){table{font-size:.78em}main{margin:0}h1{font-size:1.55em}}@page{size:A4;margin:14mm}@media print{main{margin:0;padding:0}body{font-size:11pt;background:white}details{display:none}}
+</style><main>
+<header>OLIST &nbsp; / &nbsp; DELIVERY OPERATIONS &nbsp; • &nbsp; HISTORICAL REPLAY</header>
+<h1>When should a pickup alert skip the wait?</h1>
+<p>Flag overdue pickups sooner when delivery is due today or tomorrow. In a 727-day replay, this exception flagged <b>77 more late deliveries</b> by the promised date while adding an average of <b>0.17 orders per day</b> to the review queue.</p>
+<h2>What changed</h2>
+<p>The original rule waited 24 hours after the carrier handoff deadline before flagging a missed pickup. The revised rule waived that wait only for overdue pickups with delivery due by the next day. Other orders kept the 24-hour buffer.</p>
+<h2>Results across 93,757 single-seller orders</h2>
+<table><thead><tr><th>Alert rule</th><th>Late orders flagged<br>by promised date</th><th>Share of all<br>late orders</th><th>Average daily<br>queue</th></tr></thead><tbody>
+<tr><th>24-hour wait</th><td>1,163</td><td>18.0%</td><td>28.30</td></tr>
+<tr><th>Targeted exception</th><td>1,240</td><td>19.2%</td><td>28.47</td></tr></tbody></table>
+<aside><b>Why pilot first?</b> The revised rule still missed 5,218 of 6,458 late orders by the promised date. An alert on the due date may arrive too late to help. Queue size alone cannot tell us how long each review takes.</aside>
+<h2>How to test the change at a hub</h2>
+<p>Match hubs by volume and historical delays, then randomly assign one hub in each pair to the new rule. Record the first alert, staff action and delivery time. Compare on-time delivery rates across all eligible orders, minutes per alert and the share of alerts received before the last feasible intervention.</p>
+<p>Expand only if on-time delivery improves within the staffing budget. Check peak days separately because the average can hide queue spikes.</p>
+<details><summary>Show calculations from the replay totals</summary><pre id="calc"></pre></details>
+<footer>Independent analysis by Siraprapa Sanpa-arsa · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Brazilian e-commerce dataset</a><br>This report uses aggregate replay results. The calculations below the table reproduce the comparison from those totals. No order-level records or live operational outcomes are included.</footer>
+<script>
+const late=6458, original=1163, revised=1240;
+const dailyBefore=28.30, dailyAfter=28.47;
+const pct=n=>(100*n/late).toFixed(1);
+document.getElementById('calc').textContent=[
+'Original = '+original+' / '+late+' = '+pct(original)+'%',
+'Revised = '+revised+' / '+late+' = '+pct(revised)+'%',
+'Change = '+(revised-original)+' orders, or '+pct(revised-original)+' percentage points',
+'Missed by the promised date = '+(late-revised),
+'Daily queue change = 28.47 − 28.30 = '+(dailyAfter-dailyBefore).toFixed(2)+' orders'
+].join('\n');
+</script></main></html>
