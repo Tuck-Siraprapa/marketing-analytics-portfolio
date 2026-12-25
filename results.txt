@@ -1,0 +1,8 @@
+Test positives: 54 of 500
+case | accuracy | positive F1 | reported score
+flawed | 1.000 | 1.000 | 1.000
+leak only | 1.000 | 1.000 | 1.000
+metric only | 0.940 | 0.674 | 0.940
+repeat only | 0.940 | 0.674 | 0.674
+corrected | 0.940 | 0.674 | 0.674
+all negative | 0.892 | 0.000 | n/a

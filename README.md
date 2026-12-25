@@ -1,28 +1,17 @@
-# Customer analytics and machine learning
+# ML task audit • Can a perfect score survive a feature check?
 
-These projects ask when a model changes a decision. Each example uses public or simulated data and explains the comparison behind the recommendation.
+**Verdict — reject the original task and accept the corrected exercise.** The original solution reads a result that arrives after prediction. Its perfect score gives no evidence of predictive skill.
 
-## Which customers should receive a call?
+**Task.** Flag equipment faults before inspection using current vibration and temperature. Train one depth-four decision tree and report positive-class F1 on a fixed, stratified 25% holdout. A valid solution must beat the all-negative F1 baseline without using future information. This is a solvable screening exercise on 2,000 independent synthetic records. It cannot establish field performance.
 
-[Term-deposit targeting and Power BI report](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/power-bi/README.md) · UCI Bank Marketing
+| Finding | Evidence from the controlled run | Required change |
+|---|---|---|
+| Blocking • target leakage | The inspection result copies the label. With only this flaw present, F1 is 1.000. | Allow only the two available sensor readings. Reject any extra field before training. |
+| Major • wrong metric | Only 54 of 500 test rows are faults. Always predicting no fault earns 89.2% accuracy and zero positive F1. | Score class 1 with F1. Keep accuracy as a diagnostic only. |
+| Minor • redundant training | Five identical fits gave the same predictions as one. | Fit once per split. If measuring variability, vary the split and report the distribution. |
 
-The top 10% of prospects by score had a subscription rate of **41.3%**, compared with **11.7%** across the full test set. The model excluded call duration because it would be unknown at decision time. A randomized call versus no-call pilot would measure how many extra deposits the outreach generates.
+**Retest.** With only the two sensor readings, accuracy was 94.0% and positive F1 was 0.674. The lower F1 reflects a valid task. The tests check the combined defects, each defect in isolation, a clean control, disjoint indices and repeat predictions. They check this explicit feature contract, not arbitrary hidden proxies.
 
-## Which offer should appear first?
+**Reproduce** with Python 3.12 in a fresh virtual environment. Run `python -m pip install -r requirements.txt` and then `python audit.py` without optimization. Compare the output with [the recorded run](results.txt). The [script](audit.py) fixes seed 42 for generation, splitting and fitting.
 
-[Mobile offer ranking notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/mobile-offer-ranking.ipynb) · Udacity and Starbucks rewards simulation
-
-Personalization improved response ROC-AUC from **0.602 to 0.708** across 15,617 later deliveries. For 3,366 members with two offers, first-choice completion was nearly unchanged. I would keep the popularity rule until a randomized test shows that changing the order helps.
-
-## Should a retailer email only the top 30%?
-
-[Uplift modeling notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/hillstrom-uplift.ipynb) · Hillstrom randomized email experiment
-
-For every 1,000 eligible customers, the holdout estimates suggest **7.29 extra purchases** from emailing everyone and **2.57** from emailing the top 30% by predicted uplift. When contact costs are low and the goal is total purchases, I would keep the full audience.
-
-Both notebooks include data sources, setup instructions and results. I reviewed the AI-assisted code and checked the outputs.
-
-## More work samples
-
-- [Customer churn and marketing analytics](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/README.md) includes a churn model evaluated on IBM Telco data, SQL experiments and hotel pricing analysis.
-- [Thai and English refund policy checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/bilingual-policy-validation/policy-validation/README.md) covers 24 simulated scenarios in both languages. The check withheld all 17 unsupported drafts and three valid ones. I would keep a person responsible for the final reply.
+*AI-assisted portfolio demonstration. The flaws were deliberately introduced. No client data or production model was used.*
