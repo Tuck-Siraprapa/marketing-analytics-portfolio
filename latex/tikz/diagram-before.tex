@@ -1,0 +1,9 @@
+\documentclass{article}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+\node[draw] (input) {Input};
+\node[draw,right=of input] (output) {Output};
+\draw[->] (input) -- (output);
+\end{tikzpicture}
+\end{document}
