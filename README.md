@@ -1,9 +1,12 @@
 # Can a migration return the right error and still lose stock?
 
 [![Migration checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/actions/workflows/migration-checks.yml/badge.svg?branch=migration-validation&event=push)](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/actions/workflows/migration-checks.yml?query=branch%3Amigration-validation)
-[Full results](RESULTS.md) · [Reference SQL](reference.sql) · [Python translation](translated.py) · [Tests](test_migration.py)
 
-**Yes.** Start with 10 units. Reserve two, then simulate a failure while reserving another three. Both versions report `POSTING_FAILED`. The original keeps **8 units**. The faulty translation leaves **5** because it commits a debit before the second write succeeds.
+[Review rubric](REVIEW_RUBRIC.md) · [Full results](RESULTS.md) · [Reference SQL](reference.sql) · [Python translation](translated.py) · [Tests](test_migration.py)
+
+**Task and results.** Compare Codex-generated Python with SQL on 30 fixed scenarios. The original matched all 30. Two boundary errors and a rollback defect were deliberately introduced to test detection. Four scenarios failed, and three recorded edits restored all 30 matches.
+
+**Why check database state?** Start with 10 units. Reserve two, then simulate a failure while reserving another three. Both versions report `POSTING_FAILED`. The original keeps **8 units**. The faulty translation leaves **5** because it commits a debit before the second write succeeds.
 
 OpenAI Codex generated a Python translation of three synthetic SQL business rules. The differential tests compare return values, errors and database records after every command, including retries.
 
