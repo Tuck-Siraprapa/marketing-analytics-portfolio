@@ -2,6 +2,11 @@
 
 These projects ask when a model changes a decision. Each example uses public or simulated data and explains the comparison behind the recommendation.
 
+## Travel and marketplace operations
+
+- [Hotel pricing in Portugal](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/hotel-bookings/README.md) · In 34,782 online travel agency bookings, the relationship between rates and completed bookings was inconclusive. I would test a rate change before rolling it out.
+- [Olist pickup alerts](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/olist-delivery-alerts/Olist.md) · In a 727-day replay, skipping the wait for urgent orders flagged 77 more late deliveries by the promised date, adding 0.17 reviews per day.
+
 ## Which customers should receive a call?
 
 [Term-deposit targeting and Power BI report](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/power-bi/README.md) · UCI Bank Marketing
