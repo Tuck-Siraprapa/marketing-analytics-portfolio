@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Control Room · Pilot governance</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5f6;
+      color: #142d3e;
+      font:
+        15px/1.48 system-ui,
+        sans-serif;
+    }
+    main,
+    header {
+      max-width: 1130px;
+      margin: auto;
+      padding: 20px 26px;
+    }
+    header,
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      color: white;
+    }
+    nav {
+      background: #102e42;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 9px;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 40px);
+      letter-spacing: -1.5px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.4px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    small,
+    .dim {
+      color: #536778;
+      font-size: 13px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #06685e;
+    }
+    .pill {
+      background: #dff3ec;
+      color: #006353;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .warn {
+      color: #973915;
+      background: #fff0dc;
+    }
+    .panel,
+    button.card {
+      border: 1px solid #d7e0e6;
+      background: white;
+      border-radius: 13px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+    .card {
+      color: inherit;
+      text-align: left;
+      display: block;
+      width: 100%;
+    }
+    button.card.active {
+      border-color: #00766a;
+      box-shadow: 0 0 0 1px #00766a;
+      background: #f2fcf9;
+    }
+    .big {
+      font-size: 26px;
+      font-weight: 730;
+      margin: 7px 0 0;
+      letter-spacing: -0.8px;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+    }
+    button,
+    select {
+      border: 1px solid #bdcbd3;
+      padding: 8px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #10384c;
+      background: white;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: #008779;
+      background: #f1fbf9;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .primary {
+      background: #006e62;
+      color: white;
+      border: 0;
+    }
+    .primary:hover {
+      background: #00584e;
+    }
+    .hero {
+      background: #11374c;
+      color: white;
+      padding: 22px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 30px;
+    }
+    .hero .tag,
+    .hero small {
+      color: #a7e7da;
+    }
+    .hero h2 {
+      font-size: 24px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #6ce1c6;
+    }
+    input[type="checkbox"] {
+      accent-color: #00766a;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 9px 7px;
+      border-bottom: 1px solid #e6ebee;
+      white-space: nowrap;
+    }
+    th {
+      color: #546b79;
+      font-size: 12px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    .track {
+      width: 100%;
+      min-width: 150px;
+      background: #edf1f3;
+      border-radius: 4px;
+      position: relative;
+      height: 10px;
+    }
+    .bar,
+    .delta {
+      height: 100%;
+      position: absolute;
+      border-radius: 3px;
+      background: #368779;
+    }
+    .delta {
+      background: #e38c4b;
+    }
+    .note {
+      border-top: 1px solid #dae3e8;
+      padding: 11px 0;
+      display: grid;
+      grid-template-columns: 155px 1fr 100px 132px;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="text"],
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 9px;
+      border: 1px solid #b6c7d0;
+      border-radius: 6px;
+      color: inherit;
+    }
+    summary {
+      cursor: pointer;
+      color: #00695d;
+      font-weight: 650;
+    }
+    pre {
+      white-space: pre-wrap;
+      font: 14px/1.65 system-ui;
+      background: #f3f6f7;
+      padding: 16px;
+      border-radius: 9px;
+    }
+    details {
+      margin: 10px 0;
+    }
+    footer {
+      margin: 20px 0;
+      color: #526777;
+      font-size: 13px;
+    }
+    a {
+      color: #00665b;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+    @media (max-width: 760px) {
+      .grid,
+      .hero,
+      .note {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      header,
+      main {
+        padding: 14px;
+      }
+      .panel,
+      .hero,
+      button.card {
+        padding: 14px;
+      }
+      button.card {
+        margin: 0;
+      }
+      .grid {
+        margin-bottom: 12px;
+      }
+      .note {
+        grid-template-columns: 1fr 1fr;
+      }
+      .note input,
+      .note b {
+        grid-column: 1/-1;
+      }
+      .hero h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <nav>
+    <header>
+      <strong>◩ &nbsp; CONTROL ROOM &nbsp; / &nbsp; PROGRAM GOVERNANCE</strong
+      ><span class="pill">Synthetic case · 03 Jun 2026</span>
+    </header>
+  </nav>
+  <main>
+    <div class="row">
+      <h1>Customer support AI pilot</h1>
+      <button id="reset">Reset case</button>
+    </div>
+    <p class="dim">
+      Steering committee · Target 20 Jun · THB 6.40M approved + THB 300k
+      contingency · Try 3, 4 and 6 days of delay.
+    </p>
+    <section class="hero">
+      <div>
+        <label for="lag" class="tag">Supplier delay</label>
+        <div id="days" class="big"></div>
+        <input id="lag" type="range" min="0" max="10" value="3" />
+        <div class="row"><small>0 days</small><small>10 days</small></div>
+      </div>
+      <div aria-live="polite" id="advice"></div>
+    </section>
+    <div class="row">
+      <h2>01 &nbsp; Compare recovery options</h2>
+      <small>Select an option to inspect its consequences</small>
+    </div>
+    <div class="grid" id="options"></div>
+    <section class="panel">
+      <div class="row">
+        <h2 id="scenario"></h2>
+        <span id="variance"></span>
+      </div>
+      <p id="reason"></p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Workstream</th>
+              <th>Owner</th>
+              <th>Plan / forecast · THB k</th>
+              <th>June · plan + slip</th>
+              <th>Due → forecast</th>
+              <th>Driver</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Inspect assumptions and dependency logic</summary>
+        <p>
+          Forecast completion is the later of the planned date and the latest
+          prerequisite finish plus the gap below. Orange shows slippage. A
+          driver is shown only for delayed milestones.
+        </p>
+        <p>
+          A → B +3 days, A → C +6, B → D +4, C → E +5, D → E +3, C → F +3, E → G
+          +3, F → G +2. Parallel work reduces A → C to 3 days. Expediting
+          reduces A’s delay by up to 3 days. Fixed fees apply even when less
+          time is recovered.
+        </p>
+        <p>
+          Assumes calendar days, fixed vendor quotes, available staff and no
+          incremental cost for waiting. A separate sponsor decision is needed to
+          draw contingency. The rule selects the cheapest option within both
+          limits. The model cannot authorize spend.
+        </p>
+      </details>
+    </section>
+    <section class="panel">
+      <h2>02 &nbsp; Review status notes</h2>
+      <p>
+        Local machine learning suggests which updates need attention. Edit a
+        note to rescore it immediately. Confirm or correct each note before
+        signing off. Changes reset approval.
+      </p>
+      <div id="notes"></div>
+      <div id="pending" class="dim"></div>
+      <details>
+        <summary>Model check · 20 held-out synthetic notes</summary>
+        <p id="results"></p>
+        <p>
+          Multinomial naive Bayes trained on 32 separate examples. Scores within
+          ±0.55 log odds are marked unsure. Negation and new vocabulary can
+          mislead it. This small authored test cannot establish real-world
+          accuracy. Every note still requires a human decision.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Note</th>
+                <th>Expected</th>
+                <th>Keywords</th>
+                <th>Model</th>
+              </tr>
+            </thead>
+            <tbody id="bench"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="panel">
+      <h2>03 &nbsp; Weekly steering brief</h2>
+      <p class="dim">
+        Draft generated from scenario calculations and reviewer choices. Export
+        records a simulated review only.
+      </p>
+      <pre id="brief"></pre>
+      <label for="memo"><b>Reviewer rationale and next action</b></label
+      ><textarea
+        id="memo"
+        rows="2"
+        placeholder="Record the decision, owner and follow-up date."
+      ></textarea>
+      <div class="actions">
+        <button class="primary" id="approve">Approve brief</button
+        ><button id="download">Export brief + audit log</button>
+      </div>
+      <p id="status" role="status"></p>
+      <details>
+        <summary>Session audit trail</summary>
+        <pre id="audit"></pre>
+      </details>
+    </section>
+    <footer>
+      Offline prototype · Synthetic data only · Refresh clears this session. No
+      server, analytics or external AI service. Export before closing. Do not
+      enter confidential data.
+    </footer>
+  </main>
+  <script>
+    /*CORE*/
+    const $ = (id) => document.getElementById(id),
+      money = (n) => "THB " + (n / 1000).toFixed(2) + "M";
+    let lag,
+      choice,
+      notes,
+      reviews,
+      approved,
+      events = [],
+      state;
+    function log(message) {
+      events.push(new Date().toISOString() + " " + message);
+      $("audit").textContent = events.join("\n");
+    }
+    function change(message) {
+      if (approved) log("Approval revoked");
+      approved = false;
+      log(message);
+    }
+    function initialize() {
+      lag = 3;
+      choice = 0;
+      notes = work.map((w) => w[7]);
+      reviews = work.map(() => "");
+      $("lag").value = lag;
+      $("memo").value = "";
+      change("Baseline loaded, 3 days delay, wait for supplier");
+      draw();
+      renderNotes();
+    }
+    function draw() {
+      const { plans, best } = compare(lag);
+      state = plans[choice];
+      $("days").textContent = lag + " day" + (lag === 1 ? "" : "s");
+      $("advice").innerHTML =
+        '<div class="tag">Lowest cost within limits</div><h2>' +
+        (best < 0 ? "Escalate the launch date" : options[best][0]) +
+        "</h2>" +
+        (best < 0
+          ? "No option meets both constraints. Earliest forecast is " +
+            Math.min(...plans.map((p) => p.finish)) +
+            " Jun. Ask the sponsor to replan."
+          : options[best][4] +
+            " " +
+            (best === 2
+              ? "Saves THB 50k versus expediting."
+              : best === 1
+                ? "Parallel work alone misses the deadline."
+                : "The schedule absorbs the delay."));
+      $("options").innerHTML = plans
+        .map(
+          (p, i) =>
+            '<button aria-pressed="' +
+            (choice === i) +
+            '" class="card ' +
+            (choice === i ? "active" : "") +
+            '" onclick="selectPlan(' +
+            i +
+            ')"><div class="row">' +
+            options[i][0] +
+            '<span class="pill ' +
+            (p.late ? "warn" : "") +
+            '">' +
+            (p.late ? p.late + "d late" : "On time") +
+            '</span></div><div class="big">' +
+            p.finish +
+            " Jun · " +
+            money(p.cost) +
+            "</div><small>+THB " +
+            options[i][1] +
+            "k fee · " +
+            p.slips +
+            " milestones slip</small></button>",
+        )
+        .join("");
+      $("scenario").textContent = "Selected · " + options[choice][0];
+      $("variance").textContent =
+        "THB " +
+        state.over +
+        "k over base · " +
+        (limit - state.cost) +
+        "k reserve left";
+      $("reason").textContent = options[choice][4];
+      $("rows").innerHTML = state.rows
+        .map(
+          (r) =>
+            "<tr><td><b>" +
+            r.id +
+            "</b> &nbsp;" +
+            r.name +
+            "</td><td>" +
+            r.owner +
+            "</td><td>" +
+            r.cap +
+            " / " +
+            r.estimate +
+            '</td><td><div class="track"><div class="bar" style="width:' +
+            (r.due * 100) / 30 +
+            '%"></div><div class="delta" style="left:' +
+            (r.due * 100) / 30 +
+            "%;width:" +
+            ((r.day - r.due) * 100) / 30 +
+            '%"></div></div></td><td>' +
+            r.due +
+            " → " +
+            r.day +
+            "</td><td>" +
+            (r.drivers.join(", ") || "–") +
+            "</td></tr>",
+        )
+        .join("");
+      update();
+    }
+    function selectPlan(i) {
+      if (choice !== i) {
+        choice = i;
+        change("Selected " + options[i][0]);
+        draw();
+      }
+    }
+    function renderNotes() {
+      $("notes").replaceChildren();
+      notes.forEach((note, i) => {
+        const [id, name] = work[i],
+          d = document.createElement("div");
+        d.className = "note";
+        d.innerHTML =
+          "<b>" +
+          id +
+          " · " +
+          name +
+          '</b><input type="text" maxlength="200" aria-label="' +
+          name +
+          ' note"><span></span><select aria-label="' +
+          name +
+          ' review"><option value="">Review…</option><option>Escalate</option><option>Monitor</option><option>Clear</option></select>';
+        const input = d.querySelector("input"),
+          select = d.querySelector("select"),
+          badge = d.querySelector("span");
+        function score() {
+          const a = triage(input.value);
+          badge.textContent = a.label;
+          badge.className = "pill " + (a.label === "Routine" ? "" : "warn");
+          badge.title =
+            "Log odds " +
+            a.score.toFixed(2) +
+            " · known words " +
+            a.evidence.map((pair) => pair[0]).join(", ");
+        }
+        input.value = note;
+        select.value = reviews[i];
+        score();
+        input.oninput = () => {
+          if (reviews[i] || approved) change(id + " review reset after edit");
+          notes[i] = input.value;
+          select.value = reviews[i] = "";
+          score();
+          update();
+        };
+        input.onchange = () =>
+          log(id + " note edited · " + triage(notes[i]).label);
+        select.onchange = () => {
+          reviews[i] = select.value;
+          change(
+            id +
+              " " +
+              triage(notes[i]).label +
+              " → " +
+              (select.value || "Pending"),
+          );
+          update();
+        };
+        $("notes").append(d);
+      });
+    }
+    function update() {
+      const pending = reviews.filter((r, i) => !r || !notes[i].trim()).length;
+      const best = compare(lag).best;
+      $("pending").textContent = pending + " notes awaiting review or text";
+      const lines = state.rows.map(
+        (r, i) =>
+          "[" +
+          r.id +
+          "] " +
+          r.owner +
+          " · " +
+          (reviews[i] || "Pending") +
+          " · " +
+          notes[i],
+      );
+      $("brief").textContent = [
+        "PILOT REVIEW  /  03 JUN 2026  /  SYNTHETIC",
+        "Supplier delay [A] " +
+          lag +
+          "d. Selected option — " +
+          options[choice][0] +
+          ".",
+        "Launch [G] " +
+          state.finish +
+          " Jun (" +
+          state.late +
+          "d late). " +
+          state.slips +
+          " of 7 milestones slip.",
+        "Forecast [A–G] " +
+          money(state.cost) +
+          ", THB " +
+          state.over +
+          "k above base. Request sponsor review of contingency use.",
+        "Decision requested — " +
+          (best < 0
+            ? "Replan the launch date."
+            : choice !== best
+              ? "Explain departure from the lowest-cost feasible option (" +
+                options[best][0] +
+                ")."
+              : options[choice][4]),
+        "\nOwner updates",
+        ...lines,
+      ].join("\n");
+      const ready = !pending && $("memo").value.trim().length >= 12;
+      $("approve").disabled = !ready || approved;
+      $("download").disabled = !approved;
+      $("status").textContent = approved
+        ? "Brief approved locally. Spending and launch remain subject to sponsor approval."
+        : ready
+          ? "Ready for human sign-off."
+          : "Draft · Review all seven notes and add a rationale of at least 12 characters.";
+    }
+    $("lag").oninput = (e) => {
+      lag = +e.target.value;
+      change("Delay " + lag + " days");
+      draw();
+    };
+    $("memo").oninput = () => {
+      if (approved) change("Rationale edited");
+      update();
+    };
+    $("approve").onclick = () => {
+      if ($("approve").disabled) return;
+      approved = true;
+      log("Brief approved · " + $("memo").value);
+      update();
+    };
+    $("download").onclick = () => {
+      if (!approved) return;
+      log("Export requested");
+      const data = [
+        $("brief").textContent,
+        "Reviewer decision",
+        $("memo").value,
+        "Evidence / THB k",
+        ...state.rows.map((r, i) =>
+          [
+            r.id,
+            r.name,
+            r.cap + " → " + r.estimate,
+            r.due + " → " + r.day + " Jun",
+            "Model " + triage(notes[i]).label,
+          ].join(" | "),
+        ),
+        "Session history",
+        ...events,
+      ];
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([data.join("\n")], { type: "text/plain" }),
+      );
+      a.download = "Pilot-review.txt";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    $("reset").onclick = initialize;
+    const test = benchmark();
+    $("bench").innerHTML = test
+      .map(
+        (r) =>
+          "<tr><td>" +
+          r.note +
+          "</td><td>" +
+          r.expected +
+          "</td><td>" +
+          r.keyword +
+          "</td><td>" +
+          r.model +
+          "</td></tr>",
+      )
+      .join("");
+    $("results").textContent = ["keyword", "model"]
+      .map(
+        (key) =>
+          key +
+          " · " +
+          test.filter((r) => r.expected === "Flag" && r[key] === "Flag")
+            .length +
+          "/10 risks flagged, " +
+          test.filter((r) => r.expected === "Routine" && r[key] === "Flag")
+            .length +
+          " false alarms, " +
+          test.filter((r) => r[key] === "Unsure").length +
+          " unsure",
+      )
+      .join("  /  ");
+    initialize();
+  </script>
+</html>
