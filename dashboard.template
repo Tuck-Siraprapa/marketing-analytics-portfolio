@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Investor onboarding | Synthetic case</title>
+<style>body{margin:4% auto;padding:0 4%;max-width:950px;font:16px/1.52 system-ui;color:#14354a;background:#f1f6f6}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:white;padding:19px;border-radius:12px}h1,h2,p{margin:0 0 12px}h2{font-size:19px}b,small{color:#006760}small{font-weight:bold;letter-spacing:1px}select,input{font:inherit;color:inherit;max-width:100px;padding:4px;border:1px solid #a5bdbb;border-radius:5px}label{display:inline-block;margin:5px 14px 12px 0}i{display:block;height:10px;background:#118177;margin:3px 0 13px}strong{float:right}footer{margin-top:16px;font-size:14px}@media(max-width:690px){main{display:block}article{margin-bottom:14px}}</style>
+<small>SYNTHETIC DATA &nbsp; / &nbsp; 90 DAYS FROM REGISTRATION</small>
+<h1>Where do investors stop?</h1>
+<label>Channel <select id=ch><option>All</option><option>Organic</option><option>Referral</option><option>Paid</option></select></label>
+<label>Registration month <select id=mo><option>All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<p id=focus aria-live=polite></p>
+<main><article><h2>Journey through day 90</h2><div id=funnel></div>Percentages use all registrations.</article>
+<article><h2>Repeat trading</h2><div id=ret></div>Each window counts at least one trade among first-month traders. A return in month three can follow a gap.</article>
+<article><h2>Value per funded account</h2><div id=value></div><label>Quarterly survival % <input id=s type=number min=0 max=100 value=80></label><p id=clv></p>Illustrative contribution over eight quarters using 0.10% of turnover less THB 15 per funded account each quarter. No discount or acquisition cost.</article>
+<article><h2>Would onboarding help pay off?</h2><label>Cost per contact (THB) <input id=cost type=number min=0 value=5></label><label>Net value per extra funded account (THB) <input id=margin type=number min=1 value=250></label><p id=result></p>Assumptions only. The randomized test must measure actual incremental funding and downstream value.</article></main>
+<footer>Independent, AI-assisted simulation • No brokerage records or actual campaign results. Month numbers identify six synthetic registration cohorts.</footer>
+<script>
+const cells=CELLS, el=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),pct=x=>num(x*100)+'%';
+function draw(){
+let a=Array(10).fill(0);for(let r of cells)if((el('mo').value=='All'||r[0]==el('mo').value)&&(el('ch').value=='All'||r[1]==el('ch').value))for(let j=2;j<10;j++)a[j]+=r[j];
+let bar=(t,n,d)=>t+'<strong>'+num(n)+' · '+pct(n/d)+'</strong><i style="width:'+100*n/d+'%"></i>';
+el('funnel').innerHTML=['Registered','Verified','Funded','First trade'].map((t,i)=>bar(t,a[i+2],a[2])).join('');
+el('ret').innerHTML=['Days 1–30','Days 31–60','Days 61–90'].map((t,i)=>bar(t,a[i+6],a[6])).join('');
+let losses=[a[2]-a[3],a[3]-a[4],a[4]-a[5]],k=losses.indexOf(Math.max(...losses));
+el('focus').innerHTML='Largest drop by count &nbsp; <b>'+num(losses[k])+' '+['unverified registrations','verified accounts without funding','funded accounts without a trade'][k]+'</b>';
+let v=a[9]*.001/a[4]-15;
+el('value').innerHTML='90-day turnover &nbsp; <b>THB '+num(a[9])+'</b><p>Quarterly contribution per account &nbsp; <b>THB '+num(v)+'</b></p>';
+let s=+el('s').value/100;
+el('clv').innerHTML=s>=0&&s<=1?'Estimated 2-year value &nbsp; <b>THB '+num(v*Array.from({length:8},(_,i)=>s**i).reduce((x,y)=>x+y))+'</b>':'Enter 0–100%.';
+let b=+el('cost').value/+el('margin').value;
+el('result').innerHTML=+el('margin').value>0&&+el('cost').value>=0?'Break-even funding increase &nbsp; <b>'+num(100*b)+' percentage points</b>'+(b>1-a[4]/a[3]?' (above available headroom)':''):'Use positive value and nonnegative cost.'}
+document.oninput=draw;draw()</script></html>
