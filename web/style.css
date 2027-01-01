@@ -1,1 +1,155 @@
-*{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#16364a;font:15px/1.5 system-ui}main{width:min(1180px,94%);margin:auto}header,.bar,.choice{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;color:#006763;letter-spacing:1px;border-bottom:1px solid #cbdcdf}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin:24px 0 0}h2{font-size:19px;margin:0}p{color:#496376;margin:6px 0 18px}article{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px}section{background:white;border:1px solid #dae5e8;border-radius:15px;padding:22px;margin-bottom:16px}button{background:#006761;color:white;font:inherit;font-weight:600;padding:10px 20px;width:145px;border:0;border-radius:8px}button:hover{background:#134156}button:disabled{opacity:.6}button,summary,input,select{cursor:pointer}a,summary{color:#006761}input{accent-color:#007671;max-width:100%}input[type=file]{margin-top:10px}input[type=range]{width:100%;display:block}select{padding:6px;border:1px solid #c1d1d8;border-radius:6px;background:white;color:inherit}code{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #dde6eb;margin:20px 0}details,.choice,label{margin-top:13px}label{display:block;font-weight:500;font-variant-numeric:tabular-nums}svg{width:100%;margin-top:16px;background:linear-gradient(#e7eff3 1px,transparent 1px),linear-gradient(90deg,#e7eff3 1px,transparent 1px);background-size:5% 8.333%}b{color:#075b50;background:#d9f5e9;padding:5px 10px;border-radius:24px;font-size:13px}[role=alert]{color:#973e19}@media(max-width:800px){article{display:flex;flex-direction:column;gap:0}aside{display:contents}aside section:nth-child(2){order:3}section{padding:15px}header{font-size:12px}label{font-size:14px}}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #edf4f6;
+  color: #16364a;
+  font: 15px/1.5 system-ui;
+}
+main {
+  width: min(1180px, 94%);
+  margin: auto;
+}
+header,
+.bar,
+.choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 21px 0;
+  color: #006763;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #cbdcdf;
+}
+h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  letter-spacing: -1px;
+  margin: 24px 0 0;
+}
+h2 {
+  font-size: 19px;
+  margin: 0;
+}
+p {
+  color: #496376;
+  margin: 6px 0 18px;
+}
+article {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 20px;
+}
+section {
+  background: white;
+  border: 1px solid #dae5e8;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+button {
+  background: #006761;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 20px;
+  width: 145px;
+  border: 0;
+  border-radius: 8px;
+}
+button:hover {
+  background: #134156;
+}
+button:disabled {
+  opacity: 0.6;
+}
+button,
+summary,
+input,
+select {
+  cursor: pointer;
+}
+a,
+summary {
+  color: #006761;
+}
+input {
+  accent-color: #007671;
+  max-width: 100%;
+}
+input[type="file"] {
+  margin-top: 10px;
+}
+input[type="range"] {
+  width: 100%;
+  display: block;
+}
+select {
+  padding: 6px;
+  border: 1px solid #c1d1d8;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+}
+code {
+  overflow-wrap: anywhere;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dde6eb;
+  margin: 20px 0;
+}
+details,
+.choice,
+label {
+  margin-top: 13px;
+}
+label {
+  display: block;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+svg {
+  width: 100%;
+  margin-top: 16px;
+  background:
+    linear-gradient(#e7eff3 1px, transparent 1px),
+    linear-gradient(90deg, #e7eff3 1px, transparent 1px);
+  background-size: 5% 8.333%;
+}
+b {
+  color: #075b50;
+  background: #d9f5e9;
+  padding: 5px 10px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+[role="alert"] {
+  color: #973e19;
+}
+@media (max-width: 800px) {
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  aside {
+    display: contents;
+  }
+  aside section:nth-child(2) {
+    order: 3;
+  }
+  section {
+    padding: 15px;
+  }
+  header {
+    font-size: 12px;
+  }
+  label {
+    font-size: 14px;
+  }
+}

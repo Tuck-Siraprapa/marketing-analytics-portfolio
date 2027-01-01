@@ -9,7 +9,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && mkdir /data && chown 10001 /data
-COPY api.py .
+COPY api.py fetch_sample.py .
 COPY samples samples
 COPY web/index.html web/style.css web/
 COPY --from=ui /ui/web/ web/

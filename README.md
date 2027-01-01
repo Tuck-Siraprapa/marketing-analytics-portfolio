@@ -1,36 +1,54 @@
-# Signal Bench · Synthetic biosignal explorer
+# Signal Bench · Biosignal explorer
 
-A local engineering demo for reviewing time series without patient data. Two generated recordings have three channels each. The burst fixture doubles the main oscillatory component between 1.00 and 1.99 seconds. Can you see where it changes, read the same instant on three channels and check which file you reviewed?
+[![Checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/actions/workflows/check.yml/badge.svg?branch=signal-bench-v1)](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/actions/workflows/check.yml?query=branch%3Asignal-bench-v1)
 
-![Three aligned traces with a cursor at one second](docs/viewer.png)
+A local viewer for comparing three channels at one instant. The most important test is what happens after a bad upload. The previous recording must disappear so it cannot be mistaken for the new one.
 
-## Try it
+![Signal Bench showing the first three EEG channels from the public PhysioNet S001R01 recording](docs/viewer.png)
 
-Use Python 3.12, Node 24 and npm. From the folder containing api.py, run these commands in a clean environment.
+## Reproduce the review
 
-```sh
+Use Python 3.12, Node 24 and npm in a clean environment. Run from the branch root. Use an ASCII password of at least 12 characters, unique to the demo.
+
+```bash
 python -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 npm ci
 npm run build
-python -m uvicorn api:app --port 8746
+python fetch_sample.py
+read -rs -p "Local reviewer password: " BENCH_PASSWORD
+export BENCH_PASSWORD
+python -m uvicorn api:app --host 127.0.0.1 --port 8746
 ```
 
-Open http://127.0.0.1:8746 and choose **Load burst**. Drag the sample slider, toggle channels, switch to a one-second window and advance the start to one second. Compare with **Load steady**. Download and reopen the same CSV. Compare the SHA-256 values under File integrity and Recent runs. Editing one amplitude should trigger rejection and clear the plot. The API reference is at /docs.
+Open http://127.0.0.1:8746 in a private browser window. Sign in as **reviewer** with your local password. Close the private window after testing and unset BENCH_PASSWORD in your shell.
 
-Optional container recipe (untested locally): `docker build -t signal-bench .` then `docker run --rm -p 127.0.0.1:8746:8746 signal-bench`. The container discards its history on removal.
+1. Load the generated burst recording. At 1–2 seconds the generator doubles the main oscillation. Compare with the steady recording.
+2. Select the downloaded S001R01.edf. The viewer shows the first 10 seconds of Fc5, Fc3 and Fc1 at 160 Hz. At sample 160, expect −32, −58 and −53 µV.
+3. Change one amplitude in a downloaded CSV and reopen it. The plot clears. The recent accepted runs stay unchanged. The local audit log records a rejection. Reopen a valid file to recover.
 
-## Implementation
+## How it works
 
-React and TypeScript render SVG with one shared sample index. FastAPI serves the UI and GET /sample/{name}. POST /inspect accepts a raw text/csv body. The parser checks structure and values before exact byte comparison against bundled fixtures. SHA-256 identifies a file in the history. A transaction writes only the fixture name, digest, ID and UTC time. GET /history returns the latest eight events. Stop the service and delete runs.sqlite to reset. Set SIGNAL_DB to change the path.
+React and TypeScript render aligned SVG traces. A shared sample index uses the recording rate for the cursor and window bounds. FastAPI accepts raw CSV or EDF at POST /inspect. Two generated CSVs have 1,000 rows each at 100 Hz. Each must match the trusted fixture after structure and range checks. A SHA-256 allowlist restricts EDF parsing to the original reference file. edfio converts the selected channels to physical units. SQLite stores run IDs, timestamps, sample names and digests. GET /history shows the last eight of 100 accepted runs. GET /audit shows the last 50 recorded events.
 
-Input format is ASCII with LF endings, header ms,A,B,C and 1,000 rows at 10 ms intervals starting at zero. Values are dimensionless. generate.py produces the fixtures using sums of sinusoids. Use the bundled files unchanged for a reproducible demonstration.
+## Traceability at a glance
 
-## Verify
+| Requirement | Evidence |
+|---|---|
+| R1–R4 · CSV format, time grid, finite values and exact identity | Positive and negative API tests |
+| R5 · Run history and write failure | Ordering and database failure tests |
+| R6–R7 · Shared cursor, error clearing and recovery | Chromium at 390 and 1,280 px |
+| R8 · EDF reference and time base | Channel labels, sample 160, modified file rejection and browser cursor |
+| R9 · Authenticated access | Missing configuration and invalid or absent credentials |
+| R10 · Event history | Accepted and rejected actions, reviewer and status |
 
-With the local server stopped and port 8746 free, install Playwright with `pip install playwright`, run `python -m playwright install chromium`, then `sh verify.sh`. Set CHROMIUM to an existing executable if preferred. The script builds the UI, runs isolated API tests and starts a temporary server for Chromium. The browser test refreshes docs/viewer.png. See [verification and risk record](docs/quality.md) and [local results](docs/results.txt).
+[Full matrix and risk register](docs/quality.md) · [Test output](docs/results.txt) · [Tests](tests)
 
-## Boundaries
+With the server stopped, install Playwright using pip, run `python -m playwright install chromium`, then `sh verify.sh`. The script uses a temporary database and random process password. It fetches the reference if absent and refreshes the screenshot. A Dockerfile is included. After setting BENCH_PASSWORD, run `docker build -t signal-bench .` and `docker run --rm -e BENCH_PASSWORD -p 127.0.0.1:8746:8746 signal-bench`. History is ephemeral in this container.
 
-This is an AI-assisted portfolio prototype for a single local user. The traces have no physiological interpretation. No real recordings, clinical decisions, medical predictions, user accounts or external sharing. Never upload sensitive data. Even a rejected request reaches the local server. Do not expose the server publicly. The history is a convenience log, not a protected audit system.
+## Data and scope
+
+Source for the plotted EEG and optional download: Schalk et al., [EEG Motor Movement/Imagery Dataset v1.0.0](https://doi.org/10.13026/C28G6P), PhysioNet, record S001R01. See [dataset citation and terms](https://physionet.org/content/eegmmidb/1.0.0/). No raw EDF is distributed. The download is separate from the generated CSV examples. Do not use patient files.
+
+AI-assisted research prototype for one local reviewer. HTTP Basic is limited to loopback. Never expose this server to a network. The event log is editable by the machine owner and has no independent retention or tamper protection. No diagnostic use, clinical validation or claim of compliance.

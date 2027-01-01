@@ -1,5 +1,6 @@
 > tsc --noEmit --strict --jsx react-jsx --target ES2022 --moduleResolution bundler src/index.tsx && esbuild src/index.tsx --bundle --minify --outfile=web/app.js
 test_altered (test_api.Bench.test_altered) ... ok
+test_audit (test_api.Bench.test_audit) ... ok
 test_duplicate (test_api.Bench.test_duplicate) ... ok
 test_empty (test_api.Bench.test_empty) ... ok
 test_encoding (test_api.Bench.test_encoding) ... ok
@@ -7,17 +8,21 @@ test_extra (test_api.Bench.test_extra) ... ok
 test_gap (test_api.Bench.test_gap) ... ok
 test_header (test_api.Bench.test_header) ... ok
 test_inf (test_api.Bench.test_inf) ... ok
+test_invalid_edf (test_api.Bench.test_invalid_edf) ... ok
 test_limit (test_api.Bench.test_limit) ... ok
+test_login (test_api.Bench.test_login) ... ok
 test_missing (test_api.Bench.test_missing) ... ok
 test_nan (test_api.Bench.test_nan) ... ok
 test_order (test_api.Bench.test_order) ... ok
 test_range (test_api.Bench.test_range) ... ok
+test_reference_edf (test_api.Bench.test_reference_edf) ... ok
 test_roundtrip (test_api.Bench.test_roundtrip) ... ok
 test_short (test_api.Bench.test_short) ... ok
 test_storage (test_api.Bench.test_storage) ... ok
 test_type (test_api.Bench.test_type) ... ok
+test_unconfigured (test_api.Bench.test_unconfigured) ... ok
 test_unknown (test_api.Bench.test_unknown) ... ok
-Ran 18 tests in 0.247s
+Ran 23 tests in 0.372s
 OK
 PASS Chromium 1280
 PASS Chromium 390
