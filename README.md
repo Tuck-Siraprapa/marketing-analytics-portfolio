@@ -1,33 +1,36 @@
-# Customer analytics and machine learning
+# Signal Bench · Synthetic biosignal explorer
 
-These projects ask when a model changes a decision. Each example uses public or simulated data and explains the comparison behind the recommendation.
+A local engineering demo for reviewing time series without patient data. Two generated recordings have three channels each. The burst fixture doubles the main oscillatory component between 1.00 and 1.99 seconds. Can you see where it changes, read the same instant on three channels and check which file you reviewed?
 
-## Travel and marketplace operations
+![Three aligned traces with a cursor at one second](docs/viewer.png)
 
-- [Hotel pricing in Portugal](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/hotel-bookings/README.md) · In 34,782 online travel agency bookings, the relationship between rates and completed bookings was inconclusive. I would test a rate change before rolling it out.
-- [Olist pickup alerts](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/olist-delivery-alerts/Olist.md) · In a 727-day replay, skipping the wait for urgent orders flagged 77 more late deliveries by the promised date, adding 0.17 reviews per day.
+## Try it
 
-## Which customers should receive a call?
+Use Python 3.12, Node 24 and npm. From the folder containing api.py, run these commands in a clean environment.
 
-[Term-deposit targeting and Power BI report](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/power-bi/README.md) · UCI Bank Marketing
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+npm run build
+python -m uvicorn api:app --port 8746
+```
 
-The top 10% of prospects by score had a subscription rate of **41.3%**, compared with **11.7%** across the full test set. The model excluded call duration because it would be unknown at decision time. A randomized call versus no-call pilot would measure how many extra deposits the outreach generates.
+Open http://127.0.0.1:8746 and choose **Load burst**. Drag the sample slider, toggle channels, switch to a one-second window and advance the start to one second. Compare with **Load steady**. Download and reopen the same CSV. Compare the SHA-256 values under File integrity and Recent runs. Editing one amplitude should trigger rejection and clear the plot. The API reference is at /docs.
 
-## Which offer should appear first?
+Optional container recipe (untested locally): `docker build -t signal-bench .` then `docker run --rm -p 127.0.0.1:8746:8746 signal-bench`. The container discards its history on removal.
 
-[Mobile offer ranking notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/mobile-offer-ranking.ipynb) · Udacity and Starbucks rewards simulation
+## Implementation
 
-Personalization improved response ROC-AUC from **0.602 to 0.708** across 15,617 later deliveries. For 3,366 members with two offers, first-choice completion was nearly unchanged. I would keep the popularity rule until a randomized test shows that changing the order helps.
+React and TypeScript render SVG with one shared sample index. FastAPI serves the UI and GET /sample/{name}. POST /inspect accepts a raw text/csv body. The parser checks structure and values before exact byte comparison against bundled fixtures. SHA-256 identifies a file in the history. A transaction writes only the fixture name, digest, ID and UTC time. GET /history returns the latest eight events. Stop the service and delete runs.sqlite to reset. Set SIGNAL_DB to change the path.
 
-## Should a retailer email only the top 30%?
+Input format is ASCII with LF endings, header ms,A,B,C and 1,000 rows at 10 ms intervals starting at zero. Values are dimensionless. generate.py produces the fixtures using sums of sinusoids. Use the bundled files unchanged for a reproducible demonstration.
 
-[Uplift modeling notebook](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/offer-personalization/hillstrom-uplift.ipynb) · Hillstrom randomized email experiment
+## Verify
 
-For every 1,000 eligible customers, the holdout estimates suggest **7.29 extra purchases** from emailing everyone and **2.57** from emailing the top 30% by predicted uplift. When contact costs are low and the goal is total purchases, I would keep the full audience.
+With the local server stopped and port 8746 free, install Playwright with `pip install playwright`, run `python -m playwright install chromium`, then `sh verify.sh`. Set CHROMIUM to an existing executable if preferred. The script builds the UI, runs isolated API tests and starts a temporary server for Chromium. The browser test refreshes docs/viewer.png. See [verification and risk record](docs/quality.md) and [local results](docs/results.txt).
 
-Both notebooks include data sources, setup instructions and results. I reviewed the AI-assisted code and checked the outputs.
+## Boundaries
 
-## More work samples
-
-- [Customer churn and marketing analytics](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/work-samples/README.md) includes a churn model evaluated on IBM Telco data, SQL experiments and hotel pricing analysis.
-- [Thai and English refund policy checks](https://github.com/Tuck-Siraprapa/marketing-analytics-portfolio/blob/bilingual-policy-validation/policy-validation/README.md) covers 24 simulated scenarios in both languages. The check withheld all 17 unsupported drafts and three valid ones. I would keep a person responsible for the final reply.
+This is an AI-assisted portfolio prototype for a single local user. The traces have no physiological interpretation. No real recordings, clinical decisions, medical predictions, user accounts or external sharing. Never upload sensitive data. Even a rejected request reaches the local server. Do not expose the server publicly. The history is a convenience log, not a protected audit system.

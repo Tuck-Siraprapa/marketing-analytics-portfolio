@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc --noEmit --strict --jsx react-jsx --target ES2022 --moduleResolution bundler src/index.tsx && esbuild src/index.tsx --bundle --minify --outfile=web/app.js"
+  }
+}
